@@ -19,7 +19,7 @@ class _GameScreenState extends State<GameScreen> {
   int _counter = 0;
   int _change = Random().nextInt(1999) + 1;
   int _drawer = 0;
-  String dollars(int cents) => '\${(cents / 100).toStringAsFixed(2)}';
+  String dollars(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
   Timer? _timer;
   int _seconds = 40;
   int _score = 0;
