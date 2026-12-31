@@ -73,6 +73,7 @@ flutter:
     - assets/sounds/coin_selected.mp3
     - assets/sounds/cashier.mp3
     - assets/sounds/reset.mp3
+    - assets/rewards/
     - assets/logo/logo.jpeg
 
   # The following line ensures that the Material Icons font is

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashier Simulator · Register study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#d8e3df;color:#153631;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,410px);padding:14px;background:#f7f6ee;border-radius:26px;box-shadow:0 20px 60px #183c3530}
+header,section,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:0 3px 12px;font-size:12px;font-weight:750;letter-spacing:1px}
+button{font:inherit;font-weight:650;border:0;color:inherit;background:#e1e7df;border-radius:11px;cursor:pointer;min-height:44px;padding:0 12px}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.5;cursor:default}
+header button{min-height:36px;font-size:13px}
+article{background:#103a35;color:#f5fffa;border-radius:16px;padding:14px 18px}
+article .line:first-child{padding-bottom:11px;border-bottom:1px solid #ffffff35}
+article b{font-size:19px;margin-left:4px}
+h1{margin:8px 0 0;color:#a9f6c9;font-size:36px;letter-spacing:-1px}
+article .line:last-child{padding-top:4px}
+section{padding:10px 2px}
+section b{font-size:21px}
+aside{background:#253d3b;padding:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+aside button{display:grid;place-items:center;gap:1px;padding:4px;background:#eaece3;border-radius:8px;font-size:13px;position:relative;box-shadow:inset 0 2px 4px #0b282744}
+aside img{width:100%;height:min(16vw,8.6svh,72px);object-fit:contain}
+.bill{grid-column:span 2}
+.coin img{width:var(--size)}
+small{position:absolute;right:3px;bottom:3px;background:#105b49;color:white;padding:2px 6px;border-radius:9px}
+output{display:block;text-align:center;padding:10px 0;font-size:14px;font-weight:600}
+footer button:last-child{background:#13664f;color:white;flex:1}
+@media(max-height:690px){main{padding:8px}header{padding-bottom:5px}article{padding:8px 13px}h1{font-size:28px;margin-top:2px}aside img{height:7.8svh}output{padding:6px 0}}
+</style>
+<main>
+<header>REGISTER 01 <button id="mode">Easy ⇄ Standard</button></header>
+<article>
+<div class="line"><span>Total <b>$13.63</b></span><span>Paid <b>$20.00</b></span></div>
+<div class="line"><span id="label">Change due</span><h1 id="target">$6.37</h1></div>
+</article>
+<section><span>In tray &nbsp; <b id="sum">$0.00</b></span><button id="hint">Hint</button></section>
+<aside aria-label="Cash drawer"></aside>
+<output aria-live="polite">Tap a bill or coin to add it to the tray.</output>
+<footer><button id="undo">Undo</button><button id="clearTray">Clear</button><button id="give">Hand over</button></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), tray=[], slots=new Map();
+const money=n=>'$'+(n/100).toFixed(2);
+const due=637, total=()=>tray.reduce((a,b)=>a+b,0);
+let easy=true;
+for(const n of [100,500,1000,2000,5000,10000,1,5,10,25]){
+  const bill=n>=100, value=bill?n/100:n;
+  const button=document.createElement('button');
+  button.className=bill?'bill':'coin';
+  button.style.setProperty('--size',({1:67,5:76,10:62,25:90}[n]||100)+'%');
+  const path=bill?'bills/dollar':'coins/coin';
+  button.innerHTML='<img alt="" src="../assets/money/'+path+value+'.JPG"><span>'+(bill?'$'+value:value+'¢')+'</span><small hidden></small>';
+  button.onclick=()=>{tray.push(n);render()};
+  document.querySelector('aside').append(button);
+  slots.set(n,button.querySelector('small'));
+}
+function render(message='Tap a bill or coin to add it to the tray.'){
+  el('sum').textContent=money(total());
+  el('undo').disabled=el('clearTray').disabled=!tray.length;
+  for(const [n,badge] of slots){
+    const count=tray.filter(v=>v===n).length;
+    badge.hidden=!count;
+    badge.textContent='×'+count;
+  }
+  document.querySelector('output').textContent=message;
+}
+el('undo').onclick=()=>{tray.pop();render()};
+el('clearTray').onclick=()=>{tray.length=0;render()};
+el('hint').onclick=()=>render(total()>due?'Over by '+money(total()-due):money(due-total())+' left to give.');
+el('give').onclick=()=>render(total()===due?'Correct! $13.63 + $6.37 = $20.00':'Check your change and try again.');
+el('mode').onclick=()=>{
+  easy=!easy;
+  el('mode').textContent=easy?'Easy ⇄ Standard':'Standard ⇄ Easy';
+  el('hint').hidden=!easy;
+  el('label').textContent=easy?'Change due':'Calculate the change';
+  el('target').textContent=easy?'$6.37':'?';
+  tray.length=0;render();
+};
+render();
+</script>
+</html>

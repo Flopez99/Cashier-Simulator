@@ -15,11 +15,9 @@ class MyApp extends StatelessWidget {
       title: 'Cashier Simulator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
       ),
       home: const MainMenuScreen(),
     );
   }
 }
-
-
