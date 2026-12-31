@@ -1,6 +1,5 @@
 import 'package:cashier_simulator/screens/main_menu_screen.dart';
 import 'package:flutter/material.dart';
-import 'screens/game_screen.dart';
 
 void main() {
   runApp(const MyApp());

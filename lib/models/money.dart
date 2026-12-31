@@ -10,7 +10,7 @@ class Money extends StatefulWidget {
   final bool isEmpty;
 
   const Money({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.amount,
     required this.onPressed,
@@ -18,7 +18,7 @@ class Money extends StatefulWidget {
     this.width = 130,
     this.isCoin = false,
     this.isEmpty = false,
-  }) : super(key: key);
+  });
 
   @override
   State<Money> createState() => _MoneyState();
@@ -59,7 +59,7 @@ Widget build(BuildContext context) {
                 0.2126, 0.7152, 0.0722, 0, 0,  // blue
                 0, 0, 0, 1, 0,                // alpha
               ])
-            : const ColorFilter.mode(Colors.transparent, BlendMode.multiply),
+            : const ColorFilter.mode(Colors.transparent, BlendMode.dst),
         child: ClipRRect(
           borderRadius: widget.isCoin
               ? BorderRadius.circular(widget.height / 2)

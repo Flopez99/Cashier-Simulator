@@ -11,7 +11,7 @@ class MoneyWithCount extends StatelessWidget {
   final int count;
 
   const MoneyWithCount({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.amount,
     this.isCoin = false,
@@ -19,7 +19,7 @@ class MoneyWithCount extends StatelessWidget {
     required this.width,
     required this.onPressed,
     required this.count,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

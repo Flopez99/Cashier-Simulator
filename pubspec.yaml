@@ -59,16 +59,16 @@ flutter_launcher_icons:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
-    - assets/money/bills/dollar1.jpg
-    - assets/money/bills/dollar5.jpg
-    - assets/money/bills/dollar10.jpg
-    - assets/money/bills/dollar20.jpg
-    - assets/money/bills/dollar50.jpg
-    - assets/money/bills/dollar100.jpg
-    - assets/money/coins/coin1.jpg
-    - assets/money/coins/coin5.jpg
-    - assets/money/coins/coin10.jpg
-    - assets/money/coins/coin25.jpg
+    - assets/money/bills/dollar1.JPG
+    - assets/money/bills/dollar5.JPG
+    - assets/money/bills/dollar10.JPG
+    - assets/money/bills/dollar20.JPG
+    - assets/money/bills/dollar50.JPG
+    - assets/money/bills/dollar100.JPG
+    - assets/money/coins/coin1.JPG
+    - assets/money/coins/coin5.JPG
+    - assets/money/coins/coin10.JPG
+    - assets/money/coins/coin25.JPG
     - assets/sounds/cash_selected.mp3
     - assets/sounds/coin_selected.mp3
     - assets/sounds/cashier.mp3

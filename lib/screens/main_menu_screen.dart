@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'game_modes_screen.dart';
 
 class MainMenuScreen extends StatelessWidget {
@@ -33,9 +32,7 @@ class MainMenuScreen extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 20),
-              _buildMenuButton(context, 'Settings', Colors.orange, () {
-                // TODO: Implement settings
-              }),
+              _buildMenuButton(context, 'Settings', Colors.orange, null),
               const SizedBox(height: 20),
               _buildMenuButton(context, 'Quit', Colors.redAccent, () {
                 exit(0);
@@ -47,7 +44,7 @@ class MainMenuScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuButton(BuildContext context, String text, Color color, VoidCallback onPressed) {
+  Widget _buildMenuButton(BuildContext context, String text, Color color, VoidCallback? onPressed) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(

@@ -30,9 +30,9 @@ class GameModesScreen extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 20),
-              _buildModeButton(context,'Hard', Colors.orange, (){}),
+              _buildModeButton(context,'Hard', Colors.orange, null),
               const SizedBox(height: 20),
-              _buildModeButton(context,'Endless', Colors.redAccent, (){}),
+              _buildModeButton(context,'Endless', Colors.redAccent, null),
             ],
           ),
         ),
@@ -40,7 +40,7 @@ class GameModesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildModeButton(BuildContext context, String text, Color color, VoidCallback onPressed) {
+  Widget _buildModeButton(BuildContext context, String text, Color color, VoidCallback? onPressed) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(

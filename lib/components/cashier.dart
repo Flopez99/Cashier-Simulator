@@ -2,20 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:cashier_simulator/models/money_with_count.dart';
 
 class Cashier extends StatefulWidget {
-  final double changeAmount;
-  final double counterAmount;
-  final Function(double) handleMoneyPress;
-  final Function() onRestartPressed;
-
-  Cashier({
-    required this.changeAmount,
-    required this.counterAmount,
-    required this.handleMoneyPress,
-    required this.onRestartPressed,
-  });
-
+  final ValueChanged<double> handleMoneyPress;
+  const Cashier({super.key, required this.handleMoneyPress});
   @override
-  _CashierState createState() => _CashierState();
+  State<Cashier> createState() => _CashierState();
 }
 
 class _CashierState extends State<Cashier> {
@@ -47,27 +37,19 @@ class _CashierState extends State<Cashier> {
     }
   }
 
-  void onRestartPressed() {
-    setState(() {
-      moneyQuantities.updateAll((key, value) => 5);
-
-    });
-    widget.onRestartPressed();
-  }
-
-
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth =
+        MediaQuery.of(context).size.width.clamp(0.0, 420.0).toDouble();
 
     // Set sizes based on screen width (can be further tuned)
     double billHeight = screenWidth * 0.25;
     double billWidth = screenWidth * 0.40;
 
-    double coinSmall = screenWidth * 0.14;   // was 0.11
-    double coinMedium = screenWidth * 0.16;  // was 0.15
-    double coinLarge = screenWidth * 0.20;   // was 0.23
-    double xLarge = screenWidth * 0.22;   // was 0.23
+    double coinSmall = screenWidth * 0.14; // was 0.11
+    double coinMedium = screenWidth * 0.16; // was 0.15
+    double coinLarge = screenWidth * 0.20; // was 0.23
+    double xLarge = screenWidth * 0.22; // was 0.23
 
     return SingleChildScrollView(
       child: Padding(
@@ -80,7 +62,7 @@ class _CashierState extends State<Cashier> {
               runSpacing: 10,
               children: [
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar1.jpg',
+                  imagePath: 'assets/money/bills/dollar1.JPG',
                   amount: 1.0,
                   height: billHeight,
                   width: billWidth,
@@ -88,16 +70,15 @@ class _CashierState extends State<Cashier> {
                   count: moneyQuantities[1.0]!,
                 ),
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar5.jpg',
+                  imagePath: 'assets/money/bills/dollar5.JPG',
                   amount: 5.0,
                   height: billHeight,
                   width: billWidth,
                   onPressed: handleMoneyPress,
                   count: moneyQuantities[5.0]!,
-                  
                 ),
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar10.jpg',
+                  imagePath: 'assets/money/bills/dollar10.JPG',
                   amount: 10.0,
                   height: billHeight,
                   width: billWidth,
@@ -105,7 +86,7 @@ class _CashierState extends State<Cashier> {
                   count: moneyQuantities[10.0]!,
                 ),
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar20.jpg',
+                  imagePath: 'assets/money/bills/dollar20.JPG',
                   amount: 20.0,
                   height: billHeight,
                   width: billWidth,
@@ -113,7 +94,7 @@ class _CashierState extends State<Cashier> {
                   count: moneyQuantities[20.0]!,
                 ),
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar50.jpg',
+                  imagePath: 'assets/money/bills/dollar50.JPG',
                   amount: 50.0,
                   height: billHeight,
                   width: billWidth,
@@ -121,7 +102,7 @@ class _CashierState extends State<Cashier> {
                   count: moneyQuantities[50.0]!,
                 ),
                 MoneyWithCount(
-                  imagePath: 'assets/money/bills/dollar100.jpg',
+                  imagePath: 'assets/money/bills/dollar100.JPG',
                   amount: 100.0,
                   height: billHeight,
                   width: billWidth,
@@ -132,12 +113,13 @@ class _CashierState extends State<Cashier> {
             ),
             const SizedBox(height: 27),
             SingleChildScrollView(
+              clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   MoneyWithCount(
-                    imagePath: 'assets/money/coins/coin1.jpg',
+                    imagePath: 'assets/money/coins/coin1.JPG',
                     amount: 0.01,
                     isCoin: true,
                     height: coinSmall,
@@ -147,7 +129,7 @@ class _CashierState extends State<Cashier> {
                   ),
                   const SizedBox(width: 16),
                   MoneyWithCount(
-                    imagePath: 'assets/money/coins/coin5.jpg',
+                    imagePath: 'assets/money/coins/coin5.JPG',
                     amount: 0.05,
                     isCoin: true,
                     height: coinLarge,
@@ -157,7 +139,7 @@ class _CashierState extends State<Cashier> {
                   ),
                   const SizedBox(width: 16),
                   MoneyWithCount(
-                    imagePath: 'assets/money/coins/coin10.jpg',
+                    imagePath: 'assets/money/coins/coin10.JPG',
                     amount: 0.10,
                     isCoin: true,
                     height: coinMedium,
@@ -167,7 +149,7 @@ class _CashierState extends State<Cashier> {
                   ),
                   const SizedBox(width: 16),
                   MoneyWithCount(
-                    imagePath: 'assets/money/coins/coin25.jpg',
+                    imagePath: 'assets/money/coins/coin25.JPG',
                     amount: 0.25,
                     isCoin: true,
                     height: xLarge,
@@ -178,7 +160,6 @@ class _CashierState extends State<Cashier> {
                 ],
               ),
             ),
-
           ],
         ),
       ),
